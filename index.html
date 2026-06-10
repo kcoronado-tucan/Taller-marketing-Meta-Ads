@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller Meta Ads · Tucán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF7EE;--ink:#222244;--ink-soft:#4a4a6a;
+    --coral:#FF6B4A;--teal:#10B5A8;--yellow:#FFC83D;--pink:#FF5DA2;--purple:#7C5CFC;
+    --mint:#D7F0EB;--card:#FFFFFF;--shadow:0 18px 40px -18px rgba(40,30,70,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Nunito',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+  .bg-blobs{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.18}
+  .blob.b1{width:340px;height:340px;background:var(--coral);top:-110px;left:-90px}
+  .blob.b2{width:300px;height:300px;background:var(--teal);bottom:-120px;right:-80px}
+  .blob.b3{width:200px;height:200px;background:var(--yellow);top:55%;left:-70px;opacity:.16}
+  .blob.b4{width:160px;height:160px;background:var(--pink);top:-60px;right:18%;opacity:.14}
+
+  .deck{position:relative;z-index:1;height:100vh;display:flex;align-items:center;justify-content:center;padding:64px 22px 86px}
+  .slide{display:none;width:100%;max-width:920px;animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+  .slide.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+  .card{background:var(--card);border-radius:34px;padding:48px 52px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;inset:0;border-radius:34px;border:3px solid rgba(0,0,0,.04);pointer-events:none}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:7px 16px;border-radius:999px;margin-bottom:20px}
+  .eyebrow.teoria{background:var(--purple)}
+  .eyebrow.practica{background:var(--coral)}
+  .eyebrow.intro{background:var(--teal)}
+
+  h1{font-family:'Fredoka';font-weight:700;line-height:1.02;letter-spacing:-.01em}
+  h2{font-family:'Fredoka';font-weight:700;font-size:clamp(1.8rem,4.4vw,2.9rem);line-height:1.06;margin-bottom:14px;letter-spacing:-.01em}
+  p.lead{font-size:clamp(1.05rem,2.3vw,1.3rem);color:var(--ink-soft);font-weight:600;line-height:1.5}
+  .big-emoji{font-size:clamp(3rem,9vw,5.2rem);line-height:1;display:block}
+
+  .cover{text-align:center}
+  .cover .toucan{font-size:clamp(4rem,14vw,7rem);display:block;margin-bottom:6px;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+  @media (prefers-reduced-motion:reduce){.cover .toucan{animation:none}}
+  .cover h1{font-size:clamp(2.4rem,7vw,4.4rem);background:linear-gradient(100deg,var(--coral),var(--pink) 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+  .cover .sub{font-family:'Fredoka';font-weight:500;font-size:clamp(1.1rem,3vw,1.55rem);color:var(--ink);margin-bottom:26px}
+  .teachers{display:inline-flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
+  .teacher{background:var(--mint);color:var(--ink);font-weight:800;padding:10px 18px;border-radius:999px;font-size:1rem}
+  .timepill{display:inline-block;background:var(--yellow);color:var(--ink);font-family:'Fredoka';font-weight:600;padding:9px 20px;border-radius:999px;font-size:1rem}
+
+  .grid{display:grid;gap:16px;margin-top:24px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+
+  .tile{background:var(--cream);border-radius:22px;padding:22px;border:2px solid rgba(0,0,0,.05)}
+  .tile .ico{font-size:2.1rem;display:block;margin-bottom:8px}
+  .tile h3{font-family:'Fredoka';font-weight:600;font-size:1.18rem;margin-bottom:5px}
+  .tile p{font-size:.98rem;color:var(--ink-soft);font-weight:600;line-height:1.4}
+  .tile.coral{border-color:var(--coral)}.tile.teal{border-color:var(--teal)}
+  .tile.yellow{border-color:var(--yellow)}.tile.pink{border-color:var(--pink)}.tile.purple{border-color:var(--purple)}
+
+  .analogy{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:18px}
+  @media (max-width:680px){.analogy{grid-template-columns:1fr}}
+  .analogy .pic{background:linear-gradient(160deg,var(--mint),#fff);border-radius:26px;min-height:200px;display:flex;align-items:center;justify-content:center;font-size:5.5rem}
+  .analogy ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .analogy li{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:1.05rem;line-height:1.4}
+  .analogy li .dot{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:1.1rem}
+
+  .apps{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .app{background:var(--card);border-radius:24px;padding:22px 26px;box-shadow:var(--shadow);text-align:center;min-width:150px;border:2px solid rgba(0,0,0,.05)}
+  .app .ico{font-size:2.6rem;display:block;margin-bottom:6px}
+  .app b{font-family:'Fredoka';font-weight:600;font-size:1.1rem}
+
+  .levels{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+  .level{border-radius:22px;padding:20px 26px;color:#fff;display:flex;align-items:center;gap:18px;box-shadow:var(--shadow)}
+  .level .num{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:1.5rem}
+  .level .txt h3{font-family:'Fredoka';font-weight:600;font-size:1.3rem;margin-bottom:2px}
+  .level .txt p{font-weight:700;opacity:.95;font-size:1rem}
+  .lvl1{background:linear-gradient(100deg,var(--coral),#ff8a6e)}
+  .lvl2{background:linear-gradient(100deg,var(--teal),#3fcabe);margin-left:26px}
+  .lvl3{background:linear-gradient(100deg,var(--pink),#ff86ba);margin-left:52px}
+  @media (max-width:680px){.lvl2,.lvl3{margin-left:0}}
+
+  .step-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+  .step-num{flex:none;width:64px;height:64px;border-radius:20px;background:var(--coral);color:#fff;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:1.8rem;box-shadow:var(--shadow)}
+  .step-head h2{margin-bottom:0}
+
+  .phone{width:270px;margin:0 auto;background:#111;border-radius:34px;padding:10px;box-shadow:var(--shadow)}
+  .phone .screen{background:#fff;border-radius:26px;overflow:hidden}
+  .ad-top{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:800;font-size:.9rem}
+  .ad-top .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--yellow))}
+  .ad-top .spon{margin-left:auto;font-size:.66rem;color:#999;font-weight:700}
+  .ad-img{height:200px;display:grid;place-items:center;font-size:4.6rem;background:linear-gradient(150deg,var(--mint),#ffe7c7)}
+  .ad-body{padding:12px 14px}
+  .ad-body p{font-weight:700;font-size:.92rem;margin-bottom:10px;line-height:1.35}
+  .ad-btn{display:block;width:100%;text-align:center;background:var(--teal);color:#fff;font-family:'Fredoka';font-weight:600;padding:11px;border-radius:14px;font-size:.95rem}
+
+  /* QR */
+  .qr-wrap{display:flex;gap:34px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .qr-box{background:#fff;border-radius:26px;padding:18px;box-shadow:var(--shadow);border:3px solid var(--mint)}
+  .qr-box img{width:228px;height:228px;display:block;border-radius:12px}
+  .qr-side{max-width:340px}
+  .qr-side ol{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:13px}
+  .qr-side li{counter-increment:s;display:flex;gap:13px;align-items:flex-start;font-weight:700;font-size:1.05rem;line-height:1.4}
+  .qr-side li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:9px;background:var(--purple);color:#fff;font-family:'Fredoka';font-weight:600;display:grid;place-items:center}
+  .qr-link{margin-top:14px;font-size:.85rem;color:var(--ink-soft);font-weight:700;word-break:break-all;background:var(--cream);padding:9px 13px;border-radius:12px}
+
+  .builder{display:grid;grid-template-columns:1fr 290px;gap:26px;margin-top:18px;align-items:start}
+  @media (max-width:760px){.builder{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-family:'Fredoka';font-weight:600;font-size:.95rem;margin-bottom:6px}
+  .field input{width:100%;border:2px solid #e6e1d6;border-radius:14px;padding:12px 14px;font-family:'Nunito';font-weight:700;font-size:1rem;background:var(--cream)}
+  .field input:focus{outline:none;border-color:var(--coral)}
+  .emoji-row{display:flex;flex-wrap:wrap;gap:8px}
+  .emoji-row button{font-size:1.6rem;background:var(--cream);border:2px solid #e6e1d6;border-radius:12px;width:46px;height:46px;cursor:pointer;transition:transform .12s}
+  .emoji-row button:hover{transform:scale(1.12)}
+  .emoji-row button.sel{border-color:var(--coral);background:#fff0eb}
+
+  .gloss{display:grid;gap:12px;margin-top:18px}
+  .gloss .row{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border-radius:18px;padding:14px 18px}
+  .gloss .word{font-family:'Fredoka';font-weight:600;color:var(--coral);min-width:140px;font-size:1.05rem}
+  .gloss .row p{font-weight:700;color:var(--ink-soft);line-height:1.4}
+
+  .controls{position:fixed;z-index:5;bottom:18px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px}
+  .nav-btn{font-family:'Fredoka';font-weight:600;border:none;cursor:pointer;background:var(--ink);color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.4rem;box-shadow:var(--shadow);transition:transform .15s}
+  .nav-btn:hover{transform:translateY(-2px)}
+  .nav-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+  .counter{font-family:'Fredoka';font-weight:600;background:#fff;padding:10px 18px;border-radius:999px;box-shadow:var(--shadow);font-size:.95rem;min-width:78px;text-align:center}
+
+  .progress{position:fixed;top:0;left:0;height:7px;background:linear-gradient(90deg,var(--coral),var(--pink),var(--purple));z-index:6;width:0;transition:width .35s ease;border-radius:0 6px 6px 0}
+  .phase-tag{position:fixed;top:18px;right:18px;z-index:5;font-family:'Fredoka';font-weight:600;background:#fff;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow);font-size:.82rem;display:flex;align-items:center;gap:7px}
+  .phase-tag .d{width:11px;height:11px;border-radius:50%;background:var(--purple)}
+
+  .center{text-align:center}
+  .mt8{margin-top:8px}.mt20{margin-top:20px}
+  .hint{font-size:.92rem;color:var(--ink-soft);font-weight:700;margin-top:14px;display:flex;align-items:center;gap:8px;justify-content:center}
+  kbd{background:var(--ink);color:#fff;border-radius:7px;padding:2px 9px;font-family:'Fredoka';font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="bg-blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="progress" id="progress"></div>
+<div class="phase-tag" id="phaseTag"><span class="d"></span><span id="phaseText">Intro</span></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 COVER -->
+  <section class="slide active" data-phase="intro">
+    <div class="card cover">
+      <span class="toucan">🦜</span>
+      <h1>Bienvenidas a Tucán</h1>
+      <div class="sub">Taller práctico: crea y lanza tu primera campaña en <b>Meta Ads</b></div>
+      <div class="teachers">
+        <span class="teacher">Sandra Semprún</span>
+        <span class="teacher">Kevin Coronado</span>
+      </div>
+      <div><span class="timepill">2 horas · de la teoría a tu propia campaña en vivo</span></div>
+      <p class="hint">Avanza con <kbd>→</kbd> · regresa con <kbd>←</kbd></p>
+    </div>
+  </section>
+
+  <!-- 2 AGENDA -->
+  <section class="slide" data-phase="intro">
+    <div class="card">
+      <span class="eyebrow intro">El plan de hoy</span>
+      <h2>De entender a ejecutar</h2>
+      <p class="lead">El taller tiene dos bloques: primero cómo funciona Meta por dentro, y luego lo construyes tú misma.</p>
+      <div class="grid g2">
+        <div class="tile purple">
+          <span class="ico">🧠</span>
+          <h3>Bloque 1 · Teoría</h3>
+          <p>Business Suite, los activos de una marca y la anatomía de una campaña.</p>
+        </div>
+        <div class="tile coral">
+          <span class="ico">🛠️</span>
+          <h3>Bloque 2 · Práctica</h3>
+          <p>Creas tu propio Business Suite y montas una campaña real con tus cuentas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ¿QUÉ ES PUBLICIDAD? -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría</span>
+      <h2>Antes de la plataforma, la idea</h2>
+      <p class="lead">Publicidad es avisarle a la persona correcta que existes, para que te conozca o te compre.</p>
+      <div class="analogy">
+        <div class="pic">📣</div>
+        <ul>
+          <li><span class="dot" style="background:var(--yellow)">🪧</span> En la calle: vallas, carteles, volantes.</li>
+          <li><span class="dot" style="background:var(--coral);color:#fff">📱</span> <b>Publicidad digital:</b> lo mismo, pero dentro de Instagram, Facebook y WhatsApp.</li>
+          <li><span class="dot" style="background:var(--teal);color:#fff">🎯</span> La gran ventaja: puedes elegir <b>exactamente a quién</b> se lo muestras.</li>
+        </ul>
+      </div>
+      <p class="hint">Ese trabajo —decidir a quién, dónde y con qué mensaje— es lo que hacemos en Tucán.</p>
+    </div>
+  </section>
+
+  <!-- 4 ¿QUÉ ES META? -->
+  <section class="slide" data-phase="teoria">
+    <div class="card center">
+      <span class="eyebrow teoria">Teoría</span>
+      <h2>¿Qué es “Meta”?</h2>
+      <p class="lead">Meta es la empresa <b>dueña</b> de tres plataformas que ya usas todos los días:</p>
+      <div class="apps">
+        <div class="app"><span class="ico">📸</span><b>Instagram</b></div>
+        <div class="app"><span class="ico">👍</span><b>Facebook</b></div>
+        <div class="app"><span class="ico">💬</span><b>WhatsApp</b></div>
+      </div>
+      <p class="hint mt20">Por eso un anuncio creado en Meta puede aparecer en las tres a la vez.</p>
+    </div>
+  </section>
+
+  <!-- 5 BUSINESS SUITE -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría · concepto base</span>
+      <h2>¿Qué es Meta Business Suite?</h2>
+      <div class="analogy">
+        <div class="pic">🧳</div>
+        <ul>
+          <li><span class="dot" style="background:var(--purple);color:#fff">🧳</span> Piénsalo como tu <b>business suitcase</b>: el maletín donde una marca guarda todo lo que necesita para anunciarse.</li>
+          <li><span class="dot" style="background:var(--coral);color:#fff">📁</span> También se le llama <b>portfolio</b>: un solo lugar para tu Instagram, tu página, tus mensajes y tus anuncios.</li>
+          <li><span class="dot" style="background:var(--teal);color:#fff">🎛️</span> Todo organizado y bajo control desde un mismo panel.</li>
+        </ul>
+      </div>
+      <p class="hint">En inglés: <i>Business Suite = your business suitcase / portfolio.</i></p>
+    </div>
+  </section>
+
+  <!-- 6 ACTIVOS -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría</span>
+      <h2>Lo que vive dentro: los activos</h2>
+      <p class="lead">Los <b>activos</b> son las piezas del negocio que guardas dentro del suitcase:</p>
+      <div class="grid g3">
+        <div class="tile teal"><span class="ico">👍</span><h3>Página de Facebook</h3><p>La identidad de la marca en Facebook.</p></div>
+        <div class="tile pink"><span class="ico">📸</span><h3>Cuenta de Instagram</h3><p>El feed y los reels de la marca.</p></div>
+        <div class="tile coral"><span class="ico">💬</span><h3>WhatsApp</h3><p>El canal donde los clientes escriben.</p></div>
+        <div class="tile yellow"><span class="ico">🛍️</span><h3>Catálogo</h3><p>Todos los productos con foto y precio.</p></div>
+        <div class="tile purple"><span class="ico">🔎</span><h3>El Píxel</h3><p>Un código que mide quién visita la web y qué hace.</p></div>
+        <div class="tile teal"><span class="ico">👥</span><h3>El equipo</h3><p>Las personas con acceso para trabajar ahí.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 CUENTA PUBLICITARIA -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría</span>
+      <h2>La cuenta publicitaria</h2>
+      <div class="analogy">
+        <div class="pic">💳</div>
+        <ul>
+          <li><span class="dot" style="background:var(--yellow)">👛</span> Es la <b>wallet</b> del negocio dentro del suitcase.</li>
+          <li><span class="dot" style="background:var(--teal);color:#fff">💰</span> Ahí está el <b>presupuesto</b> que financia los anuncios.</li>
+          <li><span class="dot" style="background:var(--coral);color:#fff">⛽</span> Sin saldo no hay alcance: el dinero es la gasolina de la campaña.</li>
+        </ul>
+      </div>
+      <p class="hint">Cada activo y cada anuncio se conecta a esta cuenta para poder cobrarse.</p>
+    </div>
+  </section>
+
+  <!-- 8 TODO CONECTADO -->
+  <section class="slide" data-phase="teoria">
+    <div class="card center">
+      <span class="eyebrow teoria">Teoría</span>
+      <h2>Todo conectado</h2>
+      <p class="lead">Dentro del suitcase conectamos la página, Instagram, WhatsApp y la wallet. Así un solo anuncio puede mostrarse en todos los espacios.</p>
+      <div class="apps">
+        <div class="app"><span class="ico">👍</span><b>Página</b></div>
+        <div class="app" style="border-color:var(--coral)"><span class="ico">➕</span><b>Instagram</b></div>
+        <div class="app" style="border-color:var(--teal)"><span class="ico">➕</span><b>WhatsApp</b></div>
+        <div class="app" style="border-color:var(--yellow)"><span class="ico">🟰</span><b>Listo</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 ¿QUÉ ES UNA CAMPAÑA? -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría</span>
+      <h2>¿Qué es una campaña?</h2>
+      <div class="analogy">
+        <div class="pic">🎯</div>
+        <ul>
+          <li><span class="dot" style="background:var(--pink);color:#fff">🗂️</span> Una campaña es un <b>plan con un objetivo</b>: por ejemplo, conseguir mensajes o ventas.</li>
+          <li><span class="dot" style="background:var(--coral);color:#fff">🏗️</span> No es una sola pieza: se construye en <b>tres niveles</b> que encajan entre sí.</li>
+          <li><span class="dot" style="background:var(--teal);color:#fff">👇</span> Entender esos tres niveles es lo más importante de hoy.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 ESTRUCTURA 3 NIVELES -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría · el concepto clave</span>
+      <h2>Una campaña vive en 3 niveles</h2>
+      <p class="lead">Como muñecas rusas: cada nivel contiene al siguiente.</p>
+      <div class="levels">
+        <div class="level lvl1"><div class="num">1</div><div class="txt"><h3>Campaña</h3><p>El <b>QUÉ</b> quieres lograr (el objetivo)</p></div></div>
+        <div class="level lvl2"><div class="num">2</div><div class="txt"><h3>Conjunto de anuncios</h3><p>El <b>A QUIÉN</b>, <b>DÓNDE</b> y <b>CUÁNTO</b></p></div></div>
+        <div class="level lvl3"><div class="num">3</div><div class="txt"><h3>Anuncio</h3><p>El <b>QUÉ VEN</b> las personas (imagen y texto)</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 NIVEL 1 -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría · Nivel 1</span>
+      <h2><span style="color:var(--coral)">Campaña:</span> el objetivo</h2>
+      <p class="lead">Aquí respondes una sola pregunta: <b>¿qué quiero lograr?</b></p>
+      <div class="grid g3">
+        <div class="tile coral"><span class="ico">💬</span><h3>Que me escriban</h3><p>Mensajes por WhatsApp o Instagram.</p></div>
+        <div class="tile coral"><span class="ico">🛒</span><h3>Que compren</h3><p>Ventas en la tienda online.</p></div>
+        <div class="tile coral"><span class="ico">👀</span><h3>Que me conozcan</h3><p>Que más personas descubran la marca.</p></div>
+      </div>
+      <p class="hint">El objetivo marca el rumbo: todo lo demás se ajusta a esta decisión.</p>
+    </div>
+  </section>
+
+  <!-- 12 NIVEL 2 -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría · Nivel 2</span>
+      <h2><span style="color:var(--teal)">Conjunto de anuncios:</span> la estrategia</h2>
+      <p class="lead">Aquí defines cómo y a quién llega tu anuncio:</p>
+      <div class="grid g2">
+        <div class="tile teal"><span class="ico">👥</span><h3>¿A QUIÉN?</h3><p>La audiencia: edad, ubicación e intereses de quien lo verá.</p></div>
+        <div class="tile teal"><span class="ico">📍</span><h3>¿DÓNDE?</h3><p>Las ubicaciones: stories, feed de Instagram, Facebook…</p></div>
+        <div class="tile teal"><span class="ico">💰</span><h3>¿CUÁNTO?</h3><p>El presupuesto que gastas por día.</p></div>
+        <div class="tile teal"><span class="ico">📅</span><h3>¿CUÁNDO?</h3><p>Las fechas de inicio y fin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 NIVEL 3 -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría · Nivel 3</span>
+      <h2><span style="color:var(--pink)">El anuncio:</span> lo que se ve</h2>
+      <p class="lead">La parte creativa, y lo único que las personas ven en su celular.</p>
+      <div class="grid g3">
+        <div class="tile pink"><span class="ico">🖼️</span><h3>Imagen o video</h3><p>Tiene que frenar el scroll al instante.</p></div>
+        <div class="tile pink"><span class="ico">✍️</span><h3>El texto</h3><p>Corto, claro y con personalidad.</p></div>
+        <div class="tile pink"><span class="ico">🔘</span><h3>El botón</h3><p>“Enviar mensaje”, “Comprar”, “Ver más”…</p></div>
+      </div>
+      <p class="hint">A esta combinación de imagen + texto la llamamos el <b>“creativo”</b>.</p>
+    </div>
+  </section>
+
+  <!-- 14 OBJETIVOS -->
+  <section class="slide" data-phase="teoria">
+    <div class="card">
+      <span class="eyebrow teoria">Teoría</span>
+      <h2>Los objetivos que ofrece Meta</h2>
+      <p class="lead">Estos son los más usados en el Nivel 1:</p>
+      <div class="grid g2">
+        <div class="tile purple"><span class="ico">👀</span><h3>Reconocimiento</h3><p>Que mucha gente vea y recuerde la marca.</p></div>
+        <div class="tile teal"><span class="ico">🔗</span><h3>Tráfico</h3><p>Llevar visitas a una web o perfil.</p></div>
+        <div class="tile yellow"><span class="ico">❤️</span><h3>Interacción</h3><p>Likes, comentarios y compartidos.</p></div>
+        <div class="tile coral"><span class="ico">💬</span><h3>Mensajes</h3><p>Que escriban por WhatsApp o Instagram.</p></div>
+        <div class="tile pink"><span class="ico">🛒</span><h3>Ventas</h3><p>Conversiones y compras.</p></div>
+        <div class="tile teal"><span class="ico">📝</span><h3>Clientes potenciales</h3><p>Que dejen sus datos de contacto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 TRANSICIÓN -->
+  <section class="slide" data-phase="practica">
+    <div class="card center">
+      <span class="big-emoji">🛠️</span>
+      <span class="eyebrow practica">Empieza la práctica</span>
+      <h2>Ahora lo construyes tú</h2>
+      <p class="lead">Vamos a crear tu Business Suite y montar una campaña real. Para guiarnos usaremos una marca de ejemplo:</p>
+      <div class="apps"><div class="app" style="border-color:var(--pink)"><span class="ico">✨</span><b>Lúmina · accesorios</b></div></div>
+      <p class="hint mt20">Recuerda los 3 niveles: 1 Campaña · 2 Conjunto · 3 Anuncio</p>
+    </div>
+  </section>
+
+  <!-- 16 PREREQUISITOS -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <span class="eyebrow practica">Antes de empezar</span>
+      <h2>Lo que necesitas tener a la mano</h2>
+      <p class="lead">Para crear tu Business Suite y publicar anuncios reales hoy, necesitas acceso a estas tres cuentas:</p>
+      <div class="grid g3">
+        <div class="tile teal"><span class="ico">👤</span><h3>Tu Facebook personal</h3><p>Con usuario y contraseña listos para iniciar sesión.</p></div>
+        <div class="tile coral"><span class="ico">📄</span><h3>Una Fan Page</h3><p>La página de Facebook de tu marca. Si no la tienes, la creamos aquí.</p></div>
+        <div class="tile pink"><span class="ico">📸</span><h3>Una cuenta de Instagram</h3><p>Idealmente profesional, para conectarla a la página.</p></div>
+      </div>
+      <p class="hint">Sin acceso a estas cuentas no podrás publicar. Ténlas abiertas antes del siguiente paso.</p>
+    </div>
+  </section>
+
+  <!-- 17 QR -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <span class="eyebrow practica">Paso 0 · ¡tu turno!</span>
+      <h2>Escanea y crea tu Business Suite</h2>
+      <div class="qr-wrap">
+        <div class="qr-box"><img src="data:image/png;base64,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" alt="Código QR para crear tu Meta Business Suite"></div>
+        <div class="qr-side">
+          <ol>
+            <li>Abre la cámara de tu celular.</li>
+            <li>Apunta al código QR y toca el enlace.</li>
+            <li>Inicia sesión con tu Facebook y crea tu portafolio.</li>
+          </ol>
+          <div class="qr-link">business.facebook.com/select</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 PASO 1 -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <div class="step-head"><div class="step-num">1</div><h2>Elige el objetivo</h2></div>
+      <p class="lead">Para Lúmina queremos que las clientas <b>escriban por WhatsApp</b> y pregunten por los accesorios.</p>
+      <div class="grid g3 mt20">
+        <div class="tile" style="border-color:#ddd"><span class="ico">👀</span><h3>Reconocimiento</h3></div>
+        <div class="tile coral"><span class="ico">💬</span><h3>Mensajes ✓</h3><p>Este es el que elegimos.</p></div>
+        <div class="tile" style="border-color:#ddd"><span class="ico">🛒</span><h3>Ventas</h3></div>
+      </div>
+      <p class="hint">Nivel 1 listo: el objetivo es <b>Mensajes</b>.</p>
+    </div>
+  </section>
+
+  <!-- 19 PASO 2 -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <div class="step-head"><div class="step-num">2</div><h2>Ponle un nombre claro</h2></div>
+      <p class="lead">Un buen nombre te ayuda a ordenar. Fórmula útil: <b>Marca | Objetivo | Mes</b>.</p>
+      <div class="tile yellow mt20" style="text-align:center;font-family:'Fredoka';font-weight:600;font-size:1.3rem">
+        Lúmina | Mensajes | Junio
+      </div>
+      <p class="hint">Cuando tengas varias campañas activas, sabrás cuál es cuál de un vistazo.</p>
+    </div>
+  </section>
+
+  <!-- 20 PASO 3 -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <div class="step-head"><div class="step-num">3</div><h2>Define la audiencia</h2></div>
+      <p class="lead">Le describimos a Meta a quién queremos llegar:</p>
+      <div class="grid g2 mt20">
+        <div class="tile teal"><span class="ico">📍</span><h3>Ubicación</h3><p>Barranquilla y alrededores.</p></div>
+        <div class="tile teal"><span class="ico">🎂</span><h3>Edad</h3><p>Mujeres de 16 a 35 años, por ejemplo.</p></div>
+        <div class="tile teal"><span class="ico">💍</span><h3>Intereses</h3><p>Moda, accesorios y tendencias.</p></div>
+        <div class="tile teal"><span class="ico">📱</span><h3>Ubicaciones</h3><p>Stories y feed de Instagram.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 PASO 4 -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <div class="step-head"><div class="step-num">4</div><h2>Asigna el presupuesto</h2></div>
+      <div class="analogy">
+        <div class="pic">💵</div>
+        <ul>
+          <li><span class="dot" style="background:var(--yellow)">📊</span> El presupuesto es cuánto gastas <b>por día</b>.</li>
+          <li><span class="dot" style="background:var(--teal);color:#fff">🪙</span> Le decimos a Meta: invierte <b>$20.000 al día</b> en mostrar los accesorios.</li>
+          <li><span class="dot" style="background:var(--coral);color:#fff">⚖️</span> Más presupuesto = más alcance. Empieza con poco y observa qué funciona.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 PASO 5 -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <div class="step-head"><div class="step-num">5</div><h2>Crea el anuncio</h2></div>
+      <p class="lead">Imagen que llame la atención, texto corto y un botón. Así se vería el creativo:</p>
+      <div class="phone mt20">
+        <div class="screen">
+          <div class="ad-top"><span class="av"></span>lumina.accesorios <span class="spon">Publicidad</span></div>
+          <div class="ad-img">✨💍</div>
+          <div class="ad-body">
+            <p>Accesorios que elevan cualquier look ✨ Escríbenos y aparta el tuyo.</p>
+            <span class="ad-btn">💬 Enviar mensaje</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 PASO 6 -->
+  <section class="slide" data-phase="practica">
+    <div class="card center">
+      <div class="step-head" style="justify-content:center"><div class="step-num">6</div><h2>Revisa y publica</h2></div>
+      <p class="lead">Verifica que todo esté bien escrito y se vea bien, y presiona <b>Publicar</b>.</p>
+      <div class="grid g3 mt20">
+        <div class="tile teal"><span class="ico">🔍</span><h3>Meta revisa</h3><p>Comprueba que cumpla las normas.</p></div>
+        <div class="tile yellow"><span class="ico">⏳</span><h3>Aprobación</h3><p>En minutos u horas queda activo.</p></div>
+        <div class="tile pink"><span class="ico">📈</span><h3>En vivo</h3><p>La gente lo ve y empieza a escribir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 RETO INTERACTIVO -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <span class="eyebrow practica">Tu turno</span>
+      <h2>Diseña tu propio anuncio</h2>
+      <p class="lead">Escribe abajo y mira cómo tu anuncio cobra vida en el celular.</p>
+      <div class="builder">
+        <div>
+          <div class="field">
+            <label>Nombre de tu marca</label>
+            <input id="bName" type="text" placeholder="Ej: Lúmina Accesorios" maxlength="24">
+          </div>
+          <div class="field">
+            <label>Frase del anuncio</label>
+            <input id="bText" type="text" placeholder="Ej: Accesorios que elevan tu look ✨ Escríbenos" maxlength="80">
+          </div>
+          <div class="field">
+            <label>Texto del botón</label>
+            <input id="bBtn" type="text" placeholder="Ej: Enviar mensaje" maxlength="22">
+          </div>
+          <div class="field">
+            <label>Imagen</label>
+            <div class="emoji-row" id="emojiRow">
+              <button data-e="✨">✨</button><button data-e="💍">💍</button>
+              <button data-e="👜">👜</button><button data-e="👟">👟</button>
+              <button data-e="🧴">🧴</button><button data-e="🌸">🌸</button>
+              <button data-e="☕">☕</button><button data-e="🍰">🍰</button>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="ad-top"><span class="av"></span><span id="pvName">tu_marca</span><span class="spon">Publicidad</span></div>
+            <div class="ad-img" id="pvImg">✨</div>
+            <div class="ad-body">
+              <p id="pvText">Aquí aparece tu frase.</p>
+              <span class="ad-btn" id="pvBtn">Enviar mensaje</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 25 GLOSARIO -->
+  <section class="slide" data-phase="practica">
+    <div class="card">
+      <span class="eyebrow practica">Vocabulario clave</span>
+      <h2>Palabras para hablar como pro</h2>
+      <div class="gloss">
+        <div class="row"><span class="word">Business Suite</span><p>Tu maletín / portafolio: donde vive todo.</p></div>
+        <div class="row"><span class="word">Activo</span><p>Cada pieza del negocio: página, Instagram, WhatsApp, píxel.</p></div>
+        <div class="row"><span class="word">Campaña</span><p>El plan con un objetivo. El Nivel 1.</p></div>
+        <div class="row"><span class="word">Audiencia</span><p>El grupo de personas que verá tu anuncio.</p></div>
+        <div class="row"><span class="word">Presupuesto</span><p>El dinero que inviertes por día.</p></div>
+        <div class="row"><span class="word">Creativo</span><p>La imagen y el texto que la gente ve.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26 CIERRE -->
+  <section class="slide" data-phase="practica">
+    <div class="card cover">
+      <span class="toucan">🦜</span>
+      <h1>Lo lograste</h1>
+      <p class="lead mt8">Ya sabes qué es Business Suite, los activos, la wallet y cómo se arma una campaña en sus tres niveles. Acabas de crear tu primera campaña en Meta Ads.</p>
+      <div class="teachers mt20">
+        <span class="teacher">Gracias · Sandra Semprún</span>
+        <span class="teacher">Kevin Coronado</span>
+      </div>
+      <p class="hint">Departamento de Pauta Digital · Tucán Marketing</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="controls">
+  <button class="nav-btn" id="prevBtn" aria-label="Anterior">‹</button>
+  <span class="counter" id="counter">1 / 26</span>
+  <button class="nav-btn" id="nextBtn" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let i = 0;
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const phaseText = document.getElementById('phaseText');
+  const phaseDot = document.querySelector('.phase-tag .d');
+  const phaseColors = {intro:'var(--teal)', teoria:'var(--purple)', practica:'var(--coral)'};
+  const phaseNames = {intro:'Intro', teoria:'Teoría', practica:'Práctica'};
+
+  function show(n){
+    i = Math.max(0, Math.min(total-1, n));
+    slides.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    counter.textContent = (i+1)+' / '+total;
+    progress.style.width = ((i+1)/total*100)+'%';
+    prevBtn.disabled = i===0;
+    nextBtn.disabled = i===total-1;
+    const ph = slides[i].dataset.phase;
+    phaseText.textContent = phaseNames[ph];
+    phaseDot.style.background = phaseColors[ph];
+    window.scrollTo(0,0);
+  }
+  prevBtn.onclick = ()=>show(i-1);
+  nextBtn.onclick = ()=>show(i+1);
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight'||e.key===' ') show(i+1);
+    if(e.key==='ArrowLeft') show(i-1);
+    if(e.key==='Home') show(0);
+    if(e.key==='End') show(total-1);
+  });
+  let sx=null;
+  document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(sx===null) return;
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>60){ dx<0?show(i+1):show(i-1); }
+    sx=null;
+  },{passive:true});
+
+  const bName=document.getElementById('bName');
+  const bText=document.getElementById('bText');
+  const bBtn=document.getElementById('bBtn');
+  const pvName=document.getElementById('pvName');
+  const pvText=document.getElementById('pvText');
+  const pvBtn=document.getElementById('pvBtn');
+  const pvImg=document.getElementById('pvImg');
+  function slug(s){return s.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_áéíóúñ]/gi,'')||'tu_marca';}
+  bName.oninput=()=>pvName.textContent=slug(bName.value);
+  bText.oninput=()=>pvText.textContent=bText.value||'Aquí aparece tu frase.';
+  bBtn.oninput=()=>pvBtn.textContent=bBtn.value||'Enviar mensaje';
+  document.querySelectorAll('#emojiRow button').forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll('#emojiRow button').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+      pvImg.textContent=btn.dataset.e;
+    };
+  });
+  show(0);
+</script>
+</body>
+</html>
